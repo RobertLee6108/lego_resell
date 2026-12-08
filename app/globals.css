@@ -1,57 +1,84 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-html {
-  color-scheme: light;
-}
-
+html,
 body {
-  background-color: #ffffff;
-  color: #171717;
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overscroll-behavior: none;
+  color-scheme: dark;
+  background-color: #0e0e11;
+  color: #f4f4f5;
+  font-family:
+    var(--font-inter),
+    "Pretendard",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
 }
 
-input::placeholder,
-textarea::placeholder {
-  color: #a1a1aa;
-  opacity: 1;
+/* 커스텀 스크롤바 */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 
-/* 박스 스튜디오(Box Studio) 테마 토큰 및 패턴 */
-@theme {
-  --color-bg: #0c0c0e;
-  --color-surface: #17171a;
-  --color-surface-2: #232328;
-  --color-fg: #f3f1ec;
-  --color-muted: #a39e96;
-  --color-subtle: #746f68;
-  --color-border: #2c2c31;
-  --color-stage: #141413;
-  --color-accent: #e7e1d6;
-}
-
-.checker {
-  background-color: var(--color-stage, #141413);
+/* 투명 배경 체커보드 패턴 */
+.checker-bg {
+  background-color: #18181b;
   background-image:
-    linear-gradient(45deg, var(--color-surface-2, #232328) 25%, transparent 25%),
-    linear-gradient(-45deg, var(--color-surface-2, #232328) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, var(--color-surface-2, #232328) 75%),
-    linear-gradient(-45deg, transparent 75%, var(--color-surface-2, #232328) 75%);
+    linear-gradient(45deg, #222226 25%, transparent 25%),
+    linear-gradient(-45deg, #222226 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #222226 75%),
+    linear-gradient(-45deg, transparent 75%, #222226 75%);
   background-size: 20px 20px;
   background-position:
     0 0,
     0 10px,
     10px -10px,
-    -10px 0;
+    -10px 0px;
+}
+
+/* 편집 캔버스 터치 스크롤 방지 */
+#editor-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 레인지 슬라이더 커스텀 */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #27272a;
+  height: 5px;
+  border-radius: 9999px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #6366f1;
+  border: 2px solid #e0e7ff;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
 }

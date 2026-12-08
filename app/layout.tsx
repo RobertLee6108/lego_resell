@@ -1,36 +1,33 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Header } from "@/components/layout/Header";
-import { getAuthUser } from "@/lib/auth/getUser";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "레고 가격 비교",
-  description: "레고 세트 쇼핑몰별 체감 실구매가 비교",
+  title: "3D Box Studio - 사진 보정 & 직교투영 뷰어",
+  description: "4점 원근 보정·색감 보정과 실시간 3D 직교투영 박스 뷰어",
 };
 
-export default async function RootLayout({
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const user = await getAuthUser();
-
   return (
-    <html lang="ko" className={`${geistSans.variable} ${geistMono.variable} h-full bg-white`}>
-      <body className="min-h-full bg-white text-zinc-900 antialiased">
-        <Header userEmail={user?.email} />
-        <main className="mx-auto max-w-6xl bg-white px-4 py-8">{children}</main>
+    <html lang="ko" className={`${inter.variable} h-full`}>
+      <body className="bg-[#0e0e11] text-zinc-100 h-screen w-screen overflow-hidden flex flex-col select-none antialiased">
+        {children}
       </body>
     </html>
   );
