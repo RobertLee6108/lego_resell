@@ -33,6 +33,8 @@ export interface FaceState {
   adjustments: FaceAdjustments;
   outputCanvas: HTMLCanvasElement | null;
   threeTexture: THREE.CanvasTexture | null;
+  textureWidth: number;
+  textureHeight: number;
 }
 
 export interface FaceMeta {
@@ -92,6 +94,8 @@ export function createDefaultFaceState(): FaceState {
     },
     outputCanvas: null,
     threeTexture: null,
+    textureWidth: 0,
+    textureHeight: 0,
   };
 }
 

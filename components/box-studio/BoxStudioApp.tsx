@@ -243,14 +243,38 @@ export function BoxStudioApp() {
       const canvas = processor.process(state, w, h, bypassColor);
       if (!canvas) return;
 
-      if (!state.threeTexture) {
+      if (
+        !state.threeTexture ||
+        state.textureWidth !== w ||
+        state.textureHeight !== h
+      ) {
+        if (state.threeTexture) {
+          state.threeTexture.dispose();
+        }
         const tex = new THREE.CanvasTexture(canvas);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = rendererRef.current
           ? rendererRef.current.capabilities.getMaxAnisotropy()
           : 8;
         state.threeTexture = tex;
-        createBoxMesh();
+        state.textureWidth = w;
+        state.textureHeight = h;
+
+        const mesh = boxMeshRef.current;
+        if (mesh && Array.isArray(mesh.material)) {
+          const mat = mesh.material[faceIndex] as
+            | THREE.MeshBasicMaterial
+            | THREE.MeshStandardMaterial
+            | undefined;
+          if (mat) {
+            mat.map = tex;
+            mat.needsUpdate = true;
+          } else {
+            createBoxMesh();
+          }
+        } else {
+          createBoxMesh();
+        }
       } else {
         state.threeTexture.image = canvas;
         state.threeTexture.needsUpdate = true;
@@ -1011,6 +1035,9 @@ export function BoxStudioApp() {
     dimRebuildTimerRef.current = window.setTimeout(() => {
       for (let i = 0; i < 6; i++) {
         if (faceStatesRef.current[i].originalImage) syncFaceTo3D(i);
+      }
+      if (editorViewModeRef.current === "result") {
+        drawEditorCanvas();
       }
     }, 150);
   };
